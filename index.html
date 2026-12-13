@@ -133,13 +133,18 @@
     min-height:56px;padding:14px 28px;border-radius:16px;
     font-weight:800;font-size:1.02rem;letter-spacing:-.01em;
     border:2px solid transparent;cursor:pointer;text-align:center;
-    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+    /* squash and stretch: retorno elastico curto no toque */
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background .15s ease;
   }
-  .btn:active{transform:scale(.98)}
+  .btn:active{transform:scale(.96,.94)}
   .btn-laranja{background:var(--laranja);color:#1a0d00;box-shadow:0 10px 32px rgba(255,122,0,.35)}
   .btn-laranja:hover{background:var(--laranja-claro)}
+  /* Von Restorff + Hick: WhatsApp secundario (transparente, borda verde 2px,
+     texto verde-claro legivel no preto); o laranja do cadastro e o unico
+     solido em destaque. Preenchimento suave so em hover/active. */
   .btn-verde{background:transparent;color:var(--verde-claro);border-color:var(--verde)}
   .btn-verde:hover{background:rgba(0,213,99,.12)}
+  .btn-verde:active{background:rgba(0,213,99,.2)}
   .btn-preto{background:var(--preto);color:var(--branco)}
   .btn-preto:hover{background:var(--preto-3)}
   .btn.pendente{opacity:.55;box-shadow:none}
@@ -180,9 +185,10 @@
     width:84px;height:84px;border-radius:50%;border:none;cursor:pointer;flex:none;
     background:var(--laranja);color:#1a0d00;display:grid;place-items:center;
     box-shadow:0 14px 40px rgba(255,122,0,.45);
-    animation:pulso 2.4s ease-in-out infinite;
+    /* frequency of use: pulso infinito bem suave, sem disputar atencao */
+    animation:pulso 3s ease-in-out infinite;
   }
-  @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
   .play:active{animation:none;transform:scale(.94)}
   .play:focus-visible{outline:3px solid var(--laranja-claro);outline-offset:4px}
   .video-placeholder h3{font-size:1.35rem;font-weight:900;line-height:1.15;text-transform:uppercase;letter-spacing:-.01em}
@@ -233,6 +239,10 @@
   }
   .card h3{font-size:1.18rem;font-weight:800;margin-bottom:6px}
   .card p{color:#b7e4c6}
+  /* follow-through (desktop): a sombra se desloca como acao secundaria do hover */
+  @media(min-width:860px) and (hover:hover){
+    .card:hover{box-shadow:0 22px 40px rgba(0,0,0,.5)}
+  }
 
   /* para quem */
   .checklist{list-style:none;display:grid;gap:14px;margin-top:32px}
@@ -261,7 +271,8 @@
   summary{border-radius:12px;transition:color .15s ease}
   summary:active{color:var(--verde-claro)}
   summary:focus-visible{outline:3px solid var(--laranja);outline-offset:-3px}
-  summary .mais{color:var(--laranja);font-size:1.6rem;font-weight:900;line-height:1;flex:none;transition:transform .25s ease}
+  /* follow-through: o chevron assenta 40ms depois do painel (.25s) */
+  summary .mais{color:var(--laranja);font-size:1.6rem;font-weight:900;line-height:1;flex:none;transition:transform .3s ease 40ms}
   details.aberto summary .mais,
   html:not(.js) details[open] summary .mais{transform:rotate(45deg)}
   /* detalhe 3: morph com desfoque rapido na troca do icone */
@@ -304,7 +315,7 @@
   /* CTA final (verde forte) */
   .final{
     background:linear-gradient(135deg,var(--verde) 0%,#00b354 60%,var(--verde-medio) 130%);
-    color:#04140a;border-radius:32px;padding:52px 28px;text-align:center;position:relative;overflow:hidden;
+    color:#04140a;border-radius:32px;padding:52px 28px 68px;text-align:center;position:relative;overflow:hidden;
   }
   .final::before{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -313,8 +324,24 @@
   .final h2{color:#04140a;position:relative}
   .final p{position:relative;font-size:1.1rem;font-weight:600;color:#06331c;max-width:32rem;margin:0 auto}
   .final .ctas{justify-content:center;position:relative;margin-bottom:0}
+  /* sobre o verde da secao final, o WhatsApp secundario usa contorno escuro
+     (verde-claro nao teria contraste aqui); continua transparente */
   .final .btn-verde{border-color:#04140a;color:#04140a}
   .final .btn-verde:hover{background:rgba(4,20,10,.1)}
+  .final .btn-verde:active{background:rgba(4,20,10,.18)}
+  /* peak-end: o pico da tela final, antes dos CTAs — mesma afirmacao do FAQ */
+  .final-pico{position:relative;margin:34px auto 6px}
+  .final-rotulo{display:block;font-size:.85rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#06331c}
+  .final .final-numero{
+    font-size:clamp(3.2rem,13vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.03em;
+    color:#04140a;margin:8px auto 10px;max-width:none;
+  }
+  .final .final-micro{font-size:1rem;font-weight:600;color:#06331c;max-width:26rem;margin:0 auto}
+  .final-selo{
+    display:inline-block;margin-top:18px;padding:8px 18px;border-radius:999px;
+    border:2px solid #04140a;color:#04140a;background:transparent;
+    font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  }
 
   footer{padding:44px 0 12px;text-align:center;color:var(--cinza);font-size:.9rem}
   footer .marca{justify-content:center;margin-bottom:10px;color:var(--branco)}
@@ -355,9 +382,11 @@
     position:relative;width:min(520px,100%);background:var(--preto-3);
     border:1px solid rgba(255,122,0,.45);border-radius:24px;padding:30px 26px 26px;
     box-shadow:0 30px 70px rgba(0,0,0,.65);
-    transform:translateY(24px);transition:transform .3s ease;
+    /* elasticidade contida na entrada do sheet */
+    transform:translateY(24px);
+    transition:transform .3s cubic-bezier(.34,1.3,.64,1),opacity .3s ease;
   }
-  .modal-fundo.mostra .modal-sheet{transform:translateY(0)}
+  .modal-fundo.mostra .modal-sheet{transform:translateY(0);opacity:1}
   .modal-sheet h3{font-size:1.35rem;font-weight:900;line-height:1.15;margin-bottom:12px;padding-right:52px}
   .modal-sheet p{color:var(--cinza);margin-bottom:22px}
   .modal-sheet p strong{color:var(--laranja-claro)}
@@ -371,7 +400,14 @@
   .modal-fechar:active{transform:scale(.94);background:rgba(255,122,0,.18)}
   .modal-fechar:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
   body.modal-aberto{overflow:hidden}
-  @media(min-width:640px){.modal-fundo{align-items:center}}
+  @media(min-width:640px){
+    .modal-fundo{align-items:center}
+    /* origin awareness (desktop): o sheet cresce a partir do botao que o
+       abriu — o JS seta o transform-origin no centro desse botao.
+       No celular, continua bottom-sheet subindo. */
+    .modal-sheet{transform:scale(.96);opacity:0}
+    .modal-fundo.mostra .modal-sheet{transform:scale(1);opacity:1}
+  }
 
   /* detalhe 5: revelar com mascara ao rolar.
      Sem JS, tudo visivel como sempre; o estado inicial escondido
@@ -379,13 +415,26 @@
   .reveal{opacity:1;transform:none}
   .js .reveal{
     opacity:0;transform:translateY(18px);clip-path:inset(0 0 10% 0);
-    transition:opacity .55s ease,transform .55s ease,clip-path .55s ease;
+    /* timing de UI abaixo de 300ms, com saida suave */
+    transition:opacity .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1),clip-path .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;
     will-change:opacity,transform;
   }
   .js .reveal.visivel{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+  /* stagger: entrada escalonada nos grids de passos, beneficios e
+     requisitos (passos e requisitos usam .passos) — atraso so na entrada */
+  .js .passos>.reveal.visivel:nth-child(2),
+  .js .cards>.reveal.visivel:nth-child(2){transition-delay:60ms,60ms,60ms,0ms}
+  .js .passos>.reveal.visivel:nth-child(3),
+  .js .cards>.reveal.visivel:nth-child(3){transition-delay:120ms,120ms,120ms,0ms}
+  .js .cards>.reveal.visivel:nth-child(4){transition-delay:180ms,180ms,180ms,0ms}
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal,.js .reveal{opacity:1;transform:none;clip-path:none;transition:none}
+    .reveal,.js .reveal{opacity:1;transform:none;clip-path:none;transition:none;transition-delay:0ms}
+    /* sem stagger em movimento reduzido (mesma especificidade da regra de atraso) */
+    .js .passos>.reveal.visivel:nth-child(n),
+    .js .cards>.reveal.visivel:nth-child(n){transition-delay:0ms}
+    .btn{transition:none}
+    .btn:active{transform:none}
     .play{animation:none}
     .btn.pulso,.btn-verde.pulso{animation:none}
     .btn.abrindo .pontos{animation:none;opacity:1}
@@ -393,7 +442,7 @@
     summary .mais.trocando{animation:none}
     .faq-painel{transition:none}
     .modal-fundo,.modal-sheet{transition:none}
-    .modal-sheet{transform:none}
+    .modal-sheet{transform:none;opacity:1}
   }
 
   /* ---------- desktop ---------- */
@@ -404,7 +453,7 @@
     .passo{flex-direction:column}
     .cards{grid-template-columns:repeat(2,1fr)}
     .checklist{grid-template-columns:repeat(2,1fr)}
-    .final{padding:72px 48px}
+    .final{padding:72px 48px 88px}
   }
   @media(min-width:1080px){
     .cards{grid-template-columns:repeat(4,1fr)}
@@ -702,6 +751,12 @@
       <div class="final reveal">
         <h2>Pronto pra pagar menos na conta de luz?</h2>
         <p>Faça o cadastro agora ou tire suas dúvidas no WhatsApp. Sem placa, sem obra e sem custo de adesão.</p>
+        <div class="final-pico">
+          <span class="final-rotulo">Desconto na conta de luz</span>
+          <p class="final-numero">10% a 20%</p>
+          <p class="final-micro">depende da região — a análise da sua conta mostra a estimativa</p>
+          <span class="final-selo">Adesão gratuita</span>
+        </div>
         <div class="ctas">
           <a class="btn btn-laranja" data-link="cadastro" href="#">Quero me cadastrar
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -757,7 +812,7 @@
      em vez de levar pra lugar nenhum.
      ========================================================== */
   var CONFIG = {
-    cadastro: "https://green.igreenenergy.com.br/autoconexao/?id=172906&desc=min",
+    cadastro: "https://green.igreenenergy.com.br/autoconexao/?id=172906&desc=max",
     whatsapp: "",
     video: ""
   };
@@ -806,11 +861,29 @@
   /* detalhe 6: bottom-sheet com fundo escurecido quando a saida
      automatica do app falha; fechar volta pra pagina normalmente */
   var modalSaida = document.getElementById("modalSaida");
+  var modalSheet = modalSaida.querySelector(".modal-sheet");
   var modalRetornoFoco = null;
+  var modalTimer = null;
   function abrirModalSaida(origem){
+    /* interruptible motion: reabrir cancela o fechamento pendente,
+       senao o timer antigo esconderia o modal recem-reaberto */
+    clearTimeout(modalTimer);
+    modalTimer = null;
     modalRetornoFoco = origem || null;
     modalSaida.hidden = false;
     document.body.classList.add("modal-aberto");
+    /* origin awareness (desktop): sheet cresce do centro do botao de origem */
+    if (origem && window.innerWidth >= 640) {
+      var b = origem.getBoundingClientRect();
+      var s = modalSheet.getBoundingClientRect();
+      if (s.width && s.height) {
+        var ox = Math.min(100, Math.max(0, ((b.left + b.width / 2 - s.left) / s.width) * 100));
+        var oy = Math.min(100, Math.max(0, ((b.top + b.height / 2 - s.top) / s.height) * 100));
+        modalSheet.style.transformOrigin = ox + "% " + oy + "%";
+      }
+    } else {
+      modalSheet.style.transformOrigin = "";
+    }
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ modalSaida.classList.add("mostra"); });
     });
@@ -820,7 +893,11 @@
     modalSaida.classList.remove("mostra");
     document.body.classList.remove("modal-aberto");
     var espera = movimentoReduzido.matches ? 0 : 250;
-    setTimeout(function(){ modalSaida.hidden = true; }, espera);
+    clearTimeout(modalTimer);
+    modalTimer = setTimeout(function(){
+      modalSaida.hidden = true;
+      modalTimer = null;
+    }, espera);
     if (modalRetornoFoco) modalRetornoFoco.focus();
   }
   document.getElementById("fecharModalSaida").addEventListener("click", fecharModalSaida);
@@ -1008,22 +1085,15 @@
 
   /* ==========================================================
      DETALHE 5: revelar com mascara ao rolar
-     Fade + subida curta + cortina (clip-path), stagger leve
-     entre irmaos. O estado escondido so existe com JS (classe
-     .js no html); sem JS ou com movimento reduzido, tudo visivel.
+     Fade + subida curta + cortina (clip-path) em .3s; o stagger
+     dos grids (passos/beneficios/requisitos) e so CSS, por posicao.
+     O estado escondido so existe com JS (classe .js no html);
+     sem JS ou com movimento reduzido, tudo visivel.
      ========================================================== */
   var revelar = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if (movimentoReduzido.matches || !("IntersectionObserver" in window)) {
     revelar.forEach(function(el){ el.classList.add("visivel"); });
   } else {
-    /* stagger: posicao entre os .reveal do mesmo pai */
-    var porPai = new Map();
-    revelar.forEach(function(el){
-      var irmaos = porPai.get(el.parentElement) || [];
-      el.style.transitionDelay = Math.min(irmaos.length, 4) * 80 + "ms";
-      irmaos.push(el);
-      porPai.set(el.parentElement, irmaos);
-    });
     var observador = new IntersectionObserver(function(entradas){
       entradas.forEach(function(entrada){
         if (entrada.isIntersecting) {

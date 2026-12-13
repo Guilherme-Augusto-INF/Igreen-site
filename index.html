@@ -145,13 +145,17 @@
   .btn-verde{background:transparent;color:var(--verde-claro);border-color:var(--verde)}
   .btn-verde:hover{background:rgba(0,213,99,.12)}
   .btn-verde:active{background:rgba(0,213,99,.2)}
+  /* teste de elegibilidade: verde solido proprio, sem roubar o
+     laranja do cadastro (unico destaque de acao principal) */
+  .btn-verde-solido{background:var(--verde);color:#04140a;box-shadow:0 10px 32px rgba(0,213,99,.28)}
+  .btn-verde-solido:hover{background:var(--verde-claro)}
   .btn-preto{background:var(--preto);color:var(--branco)}
   .btn-preto:hover{background:var(--preto-3)}
   .btn.pendente{opacity:.55;box-shadow:none}
   .btn:focus-visible{outline:3px solid var(--laranja-claro);outline-offset:3px}
   /* detalhe 1: pulso curto de confirmacao no toque (~300ms) */
   .btn.pulso{animation:pulsoConfirmacao .3s ease-out}
-  .btn-verde.pulso{animation-name:pulsoConfirmacaoVerde}
+  .btn-verde.pulso,.btn-verde-solido.pulso{animation-name:pulsoConfirmacaoVerde}
   @keyframes pulsoConfirmacao{
     0%{transform:scale(.98);box-shadow:0 0 0 0 rgba(255,122,0,.55)}
     45%{transform:scale(1.03);box-shadow:0 0 0 12px rgba(255,122,0,.22)}
@@ -256,6 +260,24 @@
     background:var(--verde);color:#04140a;margin-top:1px;
   }
   .checklist strong{color:var(--verde-claro)}
+
+  /* teste de elegibilidade (apos os requisitos) */
+  .verificador-cta{
+    background:linear-gradient(180deg,var(--verde-escuro),#052a17);
+    border:1px solid rgba(0,213,99,.4);border-radius:26px;
+    padding:32px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:22px 36px;
+  }
+  .verificador-texto{flex:1 1 300px;min-width:0}
+  .verificador-texto h3{font-size:1.45rem;font-weight:900;line-height:1.12;letter-spacing:-.02em;margin:8px 0 8px}
+  .verificador-texto p{color:#b7e4c6;max-width:30rem}
+  .verificador-acao{flex:none;display:grid;gap:10px;justify-items:start}
+  .verificador-micro{color:#b7e4c6;font-size:.9rem;font-weight:600}
+  @media(max-width:640px){
+    .verificador-cta{padding:26px 22px}
+    .verificador-acao{width:100%}
+    .verificador-acao .btn{width:100%}
+    .verificador-micro{text-align:center;width:100%}
+  }
 
   /* FAQ */
   .faq{display:grid;gap:12px;margin-top:34px}
@@ -436,7 +458,7 @@
     .btn{transition:none}
     .btn:active{transform:none}
     .play{animation:none}
-    .btn.pulso,.btn-verde.pulso{animation:none}
+    .btn.pulso,.btn-verde.pulso,.btn-verde-solido.pulso{animation:none}
     .btn.abrindo .pontos{animation:none;opacity:1}
     summary .mais{transition:none}
     summary .mais.trocando{animation:none}
@@ -635,6 +657,25 @@
         </article>
       </div>
       <p class="sub reveal" style="margin-top:22px">Ficou na dúvida se a sua conta se encaixa? Chama no WhatsApp que a gente confere com você antes do cadastro.</p>
+    </div>
+  </section>
+
+  <!-- TESTE DE ELEGIBILIDADE -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="verificador-cta reveal">
+        <div class="verificador-texto">
+          <p class="kicker">Teste rápido</p>
+          <h3>Não sabe se a sua conta se encaixa?</h3>
+          <p>Responda 7 perguntas e descubra na hora se a sua conta de luz pode entrar no desconto — sem enviar nenhum dado.</p>
+        </div>
+        <div class="verificador-acao">
+          <a class="btn btn-verde-solido" href="verificador.html">Descubra se sua conta entra
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="verificador-micro">Teste rápido: 7 perguntas, menos de 1 minuto</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -957,6 +998,11 @@
       avisoApp.hidden = true;
     });
   }
+
+  /* pulso de confirmacao tambem no botao do teste de elegibilidade */
+  document.querySelectorAll(".btn-verde-solido").forEach(function(el){
+    el.addEventListener("click", function(){ pulsar(el); });
+  });
 
   document.querySelectorAll("[data-link]").forEach(function(el){
     var tipo = el.getAttribute("data-link");

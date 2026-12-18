@@ -283,6 +283,19 @@
     background:var(--verde);color:#04140a;margin-top:1px;
   }
   .checklist strong{color:var(--verde-claro)}
+  .checklist .nao{
+    flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:var(--laranja);color:#1a0e02;margin-top:1px;
+  }
+  .checklist.nao-lista strong{color:#ffb38a}
+
+  /* prova institucional (delta de confianca) */
+  .prova{background:var(--preto-2);border:1px solid var(--linha);border-radius:20px;padding:26px;margin-top:32px}
+  .prova p{color:var(--cinza)}
+  .prova p + p{margin-top:12px}
+  .prova strong{color:var(--branco)}
+  .prova .fontes{margin-top:16px;font-size:.92rem}
+  .prova a{color:var(--verde-claro);font-weight:700}
 
   /* teste de elegibilidade (apos os requisitos) */
   .verificador-cta{
@@ -677,8 +690,8 @@
         <article class="passo reveal">
           <span class="num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
           <div>
-            <h3>Consumo acima de 100 kWh</h3>
-            <p>Seu consumo mensal precisa ser superior a <strong>100 kWh</strong>. O mínimo exato pode variar conforme a região — na análise da conta, a gente confirma o seu caso.</p>
+            <h3>Consumo que sobra depois do mínimo da ligação</h3>
+            <p>A análise olha a sua <strong>média de consumo em kWh</strong> e desconta o mínimo do seu tipo de ligação (30 kWh monofásica, 50 bifásica, 100 trifásica). Em geral, precisa sobrar pelo menos <strong>100 kWh por mês</strong> — ou seja, média de 130, 150 ou 200 kWh conforme a ligação. O mínimo exato varia por região e é confirmado na análise da sua conta.</p>
           </div>
         </article>
         <article class="passo reveal">
@@ -701,7 +714,25 @@
   </section>
 
   <!-- TESTE DE ELEGIBILIDADE -->
+    <!-- NAO SERVE PARA VOCE SE (delta de confianca) -->
   <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Transparência</p>
+      <h2 class="reveal">Não serve para você <span class="verde">se…</span></h2>
+      <p class="sub reveal">Prefere saber agora do que descobrir depois? Nestes casos, melhor não se cadastrar:</p>
+      <ul class="checklist nao-lista">
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Sua conta já tem <strong>tarifa social ou outro desconto</strong> ativo — os benefícios não acumulam.</span></li>
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Sua <strong>média de consumo, depois de descontar o mínimo da sua ligação</strong>, fica abaixo do exigido na sua região (em geral, média abaixo de 130/150/200 kWh conforme a ligação).</span></li>
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Você já tem <strong>placa solar própria com compensação</strong> de energia na conta.</span></li>
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Sua <strong>distribuidora ainda não está na cobertura</strong> ou está sem vaga no momento — a disponibilidade é confirmada na análise da sua conta, antes de qualquer compromisso.</span></li>
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Sua conta é de <strong>alta tensão (Grupo A)</strong>, tem <strong>Tarifa Branca</strong> ou cobrança de <strong>energia reativa</strong>.</span></li>
+        <li class="reveal"><span class="nao"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span>Você tem <strong>débito em aberto</strong> com a distribuidora — nesse caso, fale com a gente antes: pode ser preciso quitar e apresentar o comprovante.</span></li>
+      </ul>
+      <p class="sub reveal" style="margin-top:22px">Não é nenhum desses casos? Então faz o teste rápido aqui embaixo e confirma em menos de 1 minuto.</p>
+    </div>
+  </section>
+
+<section style="padding-top:0">
     <div class="wrap">
       <div class="verificador-cta reveal">
         <div class="verificador-texto">
@@ -797,7 +828,20 @@
   </section>
 
   <!-- FAQ -->
+    <!-- PROVA INSTITUCIONAL (delta de confianca) -->
   <section style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">Quem está por trás</p>
+      <h2 class="reveal">Uma empresa com <span class="verde">sócios de peso</span></h2>
+      <div class="prova reveal">
+        <p>A iGreen Energy tem como sócia a <strong>Comerc Energia</strong>, uma das maiores comercializadoras de energia do país. Em <strong>janeiro de 2025</strong>, a <strong>Vibra Energia (VBBR3)</strong> — empresa de capital aberto, dona da rede de postos Petrobras — concluiu a aquisição da Comerc, em operação pública registrada em fato relevante ao mercado.</p>
+        <p>O modelo de geração compartilhada que gera o seu desconto é previsto na <strong>Lei nº 14.300/2022</strong>, o marco legal da geração distribuída no Brasil. Nada de promessa solta: são fatos que você pode conferir nas fontes.</p>
+        <p class="fontes">Fontes: <a href="https://api.mziq.com/mzfilemanager/v2/d/d243bdaa-0468-4f64-8c09-ba0bcee9789b/09d141e8-3ffd-5f14-b00c-dcf953d1c6b0?origin=1" target="_blank" rel="noopener">fato relevante da Vibra (16/01/2025)</a> · <a href="https://uberhubnews.uberlandiainovadora.com.br/igreen-passa-de-1-milhao-de-clientes" target="_blank" rel="noopener">reportagem sobre a sociedade Comerc–iGreen</a></p>
+      </div>
+    </div>
+  </section>
+
+<section style="padding-top:0">
     <div class="wrap">
       <p class="kicker reveal">Dúvidas frequentes</p>
       <h2 class="reveal">Perguntas <span class="verde">e respostas</span></h2>
@@ -813,6 +857,14 @@
         <details class="reveal">
           <summary>Quanto eu vou economizar?<span class="mais">+</span></summary>
           <div class="faq-painel"><div class="faq-painel-in"><p>Depende de cada região, mas normalmente conseguimos entre 10% a 20% de desconto para você. No cadastro (ou chamando no WhatsApp) é feita a análise da sua conta para mostrar a economia estimada para o seu caso, sem compromisso.</p></div></div>
+        </details>
+        <details class="reveal">
+          <summary>Vou receber duas contas?<span class="mais">+</span></summary>
+          <div class="faq-painel"><div class="faq-painel-in"><p>Você escolhe no cadastro: a troca de titularidade é opcional. Com a troca (sem custo para você), a iGreen assume a gestão da sua conta e você recebe um boleto único, já com o desconto. Sem a troca, são dois boletos: o da distribuidora, só com o valor mínimo e as taxas obrigatórias, e o da iGreen, com o seu consumo já com o desconto aplicado. Nos dois casos, o que importa é a soma: ela fica menor que a sua conta de hoje. O desconto começa em até 90 dias após o cadastro aprovado.</p></div></div>
+        </details>
+        <details class="reveal">
+          <summary>Isso é confiável? Quem está por trás da iGreen?<span class="mais">+</span></summary>
+          <div class="faq-painel"><div class="faq-painel-in"><p>A iGreen Energy tem como sócia a Comerc Energia, uma das maiores comercializadoras de energia do país. Em janeiro de 2025, a Vibra Energia (VBBR3), empresa de capital aberto, concluiu a aquisição da Comerc — fato público, registrado em fato relevante ao mercado. O modelo de geração compartilhada é previsto na Lei nº 14.300/2022. Os links das fontes estão na seção “Quem está por trás”, aqui nesta página.</p></div></div>
         </details>
         <details class="reveal">
           <summary>Moro de aluguel ou em apartamento. Posso participar?<span class="mais">+</span></summary>
